@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161645">
+  <title>Котолёт — звёздная аркада</title>
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/art.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/progress.js"></script>
+  <script defer src="js/flight.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="field" aria-label="Игровое поле. Стрелки вверх и вниз управляют высотой, пробел включает щит."></canvas>
+  <header id="toolbar">
+    <div class="wallet box" title="Звёзды для прокачки"><i data-art="star"></i><span id="balance">0</span></div>
+    <button id="ranking" class="box square" aria-label="Рекорды" title="Рекорды"><i data-art="cup"></i></button>
+    <button id="guide" class="box square" aria-label="Как играть" title="Как играть">?</button>
+    <button id="audio" class="box square" aria-label="Звук" aria-pressed="true"><i data-art="sound"></i></button>
+  </header>
+
+  <main id="menu" class="screen">
+    <div class="home">
+      <h1><span class="visually-hidden">Котолёт</span>
+        <canvas id="hero" width="122" height="32" aria-hidden="true"></canvas>
+        <canvas id="logo" width="127" height="26" aria-hidden="true"></canvas>
+      </h1>
+      <div class="panel setup">
+        <p class="slogan">Собирай звёзды, уклоняйся от метеоритов <br>и лети как можно дальше!</p>
+        <div class="divider">Сложность</div>
+        <div class="row modes" role="group" aria-label="Сложность">
+          <button data-mode="0">Легко</button>
+          <button data-mode="1">Норма</button>
+          <button data-mode="2">Сложно</button>
+        </div>
+        <button id="start" class="primary big"><i data-art="play"></i>Начать игру</button>
+        <div class="row">
+          <button id="shop"><i data-art="boost"></i>Прокачка</button>
+          <button id="tasks"><i data-art="book"></i>Задания</button>
+        </div>
+        <div class="keys desktop"><kbd>↑</kbd><kbd>↓</kbd> или мышь <b></b> <kbd>Пробел</kbd> щит</div>
+        <div class="keys touch">Веди пальцем для полёта <b></b> «Щит» для защиты</div>
+      </div>
+      <p id="storageWarning" hidden>Хранилище недоступно. Прогресс сохранится только до закрытия игры.</p>
+    </div>
+  </main>
+
+  <section id="hud" hidden aria-label="Статистика полёта">
+    <div class="readout box">
+      <div class="total"><span id="score">0</span><span class="gold"><i data-art="star"></i><span id="loot">0</span></span></div>
+      <div id="lives"></div>
+    </div>
+    <div class="sector box"><span id="stage"></span><span id="time">0:00</span><div class="track"><div id="route"></div></div></div>
+    <button id="pause" class="box square" title="Пауза (Esc)" aria-label="Пауза"><i data-art="pause"></i></button>
+    <div class="fever box"><div><span>Звездопад</span> <span id="charge"></span></div><div class="track"><div id="energy"></div></div></div>
+    <button id="shield" class="cyan" aria-keyshortcuts="Space" title="Включить щит (Пробел)">
+      <i data-art="shield"></i><span>Щит<small id="shieldStatus"></small></span>
+    </button>
+    <div id="banner" hidden></div>
+  </section>
+
+  <dialog id="modal" class="panel" aria-labelledby="heading">
+    <div class="dialogHead">
+      <h2 id="heading"></h2>
+      <button id="close" aria-label="Закрыть">×</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
