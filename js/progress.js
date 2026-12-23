@@ -49,6 +49,14 @@ class Profile {
     this.bank = number(data.bank);
     this.mode = valid(data.mode,2) ? data.mode : 1;
     this.sound = data.sound !== false;
+    this.musicVolume = valid(data.musicVolume,100) ? data.musicVolume : 35;
+    this.effectVolume = valid(data.effectVolume,100) ? data.effectVolume : 70;
+    this.starFragments = number(data.starFragments,4);
+    // Стартовый набор выдаётся только при отсутствии инвентаря в сохранении.
+    this.bag = data.bag && typeof data.bag==='object' ? {
+      feather:number(data.bag.feather), crystal:number(data.bag.crystal),
+      haste:number(data.bag.haste,Rules.stackLimit), power:number(data.bag.power,Rules.stackLimit)
+    } : {feather:3, crystal:3, haste:1, power:1};
     this.levels = {};
     this.jobs = {};
     // В профилях предыдущей версии эти два улучшения сохранялись отдельно.
@@ -71,6 +79,10 @@ class Profile {
   }
   get hasReward() {
     return Object.keys(missions).some(key => this.jobs[key].count >= this.goal(key));
+  }
+  addStarFragment() {
+    this.starFragments=(this.starFragments+1)%5;
+    return this.starFragments===0;
   }
   goal(key) { return missions[key].goal(this.jobs[key].rank); }
   cost(key) { return upgrades[key].prices[this.levels[key]]; }
@@ -102,10 +114,17 @@ class Profile {
     this.save();
     return previous;
   }
+  craft(key) {
+    const result=Rules.craft(this.bag,key);
+    if (!result) return false;
+    this.bag=result;
+    this.save();
+    return true;
+  }
   save() {
     try {
-      const { bank, mode, sound, levels, jobs, coat, best } = this;
-      localStorage.setItem(this.key, JSON.stringify({ bank, mode, sound, levels, jobs, coat, best }));
+      const { bank, mode, sound, musicVolume, effectVolume, bag, starFragments, levels, jobs, coat, best } = this;
+      localStorage.setItem(this.key, JSON.stringify({ bank, mode, sound, musicVolume, effectVolume, bag, starFragments, levels, jobs, coat, best }));
       this.available = true;
     } catch (error) {
       this.available = false;

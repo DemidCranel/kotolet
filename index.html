@@ -6,12 +6,15 @@
   <meta name="theme-color" content="#161645">
   <title>Котолёт — звёздная аркада</title>
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script defer src="js/art.js"></script>
-  <script defer src="js/world.js"></script>
-  <script defer src="js/progress.js"></script>
-  <script defer src="js/flight.js"></script>
-  <script defer src="js/game.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="preload" as="image" href="assets/flight.png">
+  <script defer src="js/art.js?v=3"></script>
+  <script defer src="js/world.js?v=3"></script>
+  <script defer src="js/rules.js?v=3"></script>
+  <script defer src="js/progress.js?v=3"></script>
+  <script defer src="js/audio.js?v=3"></script>
+  <script defer src="js/flight.js?v=3"></script>
+  <script defer src="js/game.js?v=3"></script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -20,6 +23,7 @@
     <div class="wallet box" title="Звёзды для прокачки"><i data-art="star"></i><span id="balance">0</span></div>
     <button id="ranking" class="box square" aria-label="Рекорды" title="Рекорды"><i data-art="cup"></i></button>
     <button id="guide" class="box square" aria-label="Как играть" title="Как играть">?</button>
+    <button id="mixer" class="box square" aria-label="Настройки звука" title="Настройки звука"><i data-art="sliders"></i></button>
     <button id="audio" class="box square" aria-label="Звук" aria-pressed="true"><i data-art="sound"></i></button>
   </header>
 
@@ -38,12 +42,13 @@
           <button data-mode="2">Сложно</button>
         </div>
         <button id="start" class="primary big"><i data-art="play"></i>Начать игру</button>
-        <div class="row">
+        <div class="row menuLinks">
           <button id="shop"><i data-art="boost"></i>Прокачка</button>
+          <button id="bag" title="Инвентарь и крафт"><i data-art="bag"></i>Рюкзак</button>
           <button id="tasks"><i data-art="book"></i>Задания</button>
         </div>
         <div class="keys desktop"><kbd>↑</kbd><kbd>↓</kbd> или мышь <b></b> <kbd>Пробел</kbd> щит</div>
-        <div class="keys touch">Веди пальцем для полёта <b></b> «Щит» для защиты</div>
+        <div class="keys touch">Веди пальцем <b></b> Свайп вправо — щит</div>
       </div>
       <p id="storageWarning" hidden>Хранилище недоступно. Прогресс сохранится только до закрытия игры.</p>
     </div>
@@ -56,7 +61,12 @@
     </div>
     <div class="sector box"><span id="stage"></span><span id="time">0:00</span><div class="track"><div id="route"></div></div></div>
     <button id="pause" class="box square" title="Пауза (Esc)" aria-label="Пауза"><i data-art="pause"></i></button>
+    <span id="combo" hidden></span>
     <div class="fever box"><div><span>Звездопад</span> <span id="charge"></span></div><div class="track"><div id="energy"></div></div></div>
+    <div id="items">
+      <button id="haste" aria-keyshortcuts="1" title="Ускорение (1)"><i data-art="haste"></i><span>Ускорение<small id="hasteStatus"></small></span></button>
+      <button id="power" aria-keyshortcuts="2" title="Двойной урон (2)"><i data-art="power"></i><span>Урон ×2<small id="powerStatus"></small></span></button>
+    </div>
     <button id="shield" class="cyan" aria-keyshortcuts="Space" title="Включить щит (Пробел)">
       <i data-art="shield"></i><span>Щит<small id="shieldStatus"></small></span>
     </button>

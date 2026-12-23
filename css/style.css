@@ -282,3 +282,73 @@ h2 { font-size: 27px; color: var(--gold); text-shadow: 0 3px var(--night) }
 @media (prefers-reduced-motion:reduce) {
   button { transition: none }
 }
+
+.menuLinks button { font-size: 16px; gap: 6px }
+.levels, .recipe {
+  display: grid; gap: 9px; padding: 12px 14px; background: #19163e;
+  border: 2px solid #504487; border-radius: 10px;
+}
+.volume {
+  display: grid; grid-template-columns: 82px 1fr 50px; align-items: center;
+  gap: 7px; font-size: 15px;
+}
+.volume input { width: 100%; margin: 0; height: 28px; accent-color: #69ebd0; cursor: pointer; min-width: 0 }
+.volume output { color: var(--mint); text-align: right; font-variant-numeric: tabular-nums }
+.materials, .materials span, .ingredients, .ingredients span { display: flex; gap: 7px; align-items: center }
+.materials { justify-content: space-between; padding: 0 3px }
+.materials i { width: 24px }
+.materials b { color: var(--gold) }
+.recipe strong { color: var(--mint) }
+.recipe .ingredients { gap: 10px; font: 16px var(--display) }
+.ingredients .shortage { color: #ff8eaa }
+#content .recipe .line button { width: 113px }
+#content .recipe .line button:disabled { filter: grayscale(1); opacity: .57 }
+#content .feedback { color: #b3f1e6; font-size: 14px }
+#items { display:flex; gap:10px; bottom:var(--bottom); left:50%; transform: translateX(-50%) }
+#items button { min-height: 60px; min-width: 142px; padding-inline: 10px; font-size: 16px }
+#items i { width: 25px }
+#items small { display: block; color: #ddd7ff; font: 13px Rubik,Arial,sans-serif; margin-top: 2px }
+#items button:disabled { opacity: 1; background: #125757; box-shadow: inset 0 3px #72ffe6, inset 0 -4px #173846, 0 3px var(--edge) }
+#items #power:disabled { background: #81284e; box-shadow: inset 0 3px #ffa6b9, inset 0 -4px #562341, 0 3px var(--edge) }
+#items .spent { background: #362f63; box-shadow: inset 0 3px #72609e, inset 0 -4px #25204e, 0 3px var(--edge) }
+#items button:disabled small { color: #fff }
+#combo {
+  left: var(--inset); top: calc(var(--top) + 78px); padding: 3px 8px;
+  color: var(--gold); background: #24174dcc; border-radius: 5px;
+  font: 15px var(--display); text-shadow: 0 2px var(--edge);
+}
+@media (max-width: 835px) {
+  #items { gap: 6px }
+  #items button { min-width: 100px; padding: 6px; font-size: 14px; gap: 4px }
+  #items i { width: 19px }
+  .fever { width: 147px; font-size: 13px; padding: 9px }
+  #shield { min-width: 137px; padding-inline: 6px; gap: 4px }
+  #shield i { width: 20px }
+}
+@media (max-width: 660px) {
+  .menuLinks button { flex-direction: column; gap: 3px; font-size: clamp(12px,3.4vw,15px); min-height: 58px }
+  .menuLinks i { width: 20px }
+  #content .recipe .line button { width: 97px }
+  .volume { grid-template-columns: 72px 1fr 44px; font-size: 14px }
+  .materials { font-size: 14px }
+  .materials span { gap: 4px }
+  .materials i { width: 18px }
+  .recipe { padding: 9px; gap: 5px }
+  #combo { top: calc(var(--top) + 65px); font-size: 13px }
+  .fever { left: var(--inset); right: var(--inset); bottom: calc(var(--bottom) + 62px); min-height: 31px; width: auto; flex-direction:row; gap: 10px; padding: 5px 10px; box-shadow: inset 0 0 0 1px #685da5 }
+  .fever > div:first-child { width: max-content; white-space: nowrap }
+  #items { left: var(--inset); right: calc(var(--inset) + 136px); transform: none }
+  #items button { flex: 1; font-size: 13px; min-height: 54px; min-width: 0; padding-inline: 3px; gap: 3px }
+  #items small { font-size: 12px }
+  #shield { min-width: 130px; min-height: 54px }
+  #shieldStatus { font-size: 11px }
+  #shield i { width: 18px }
+}
+@media (max-width: 415px) {
+  #items i { width: 16px }
+  #items button { font-size: 12px; padding-inline: 2px }
+}
+@media (max-height:570px) and (min-width:661px) {
+  #items button { min-height: 48px }
+  #combo { top: calc(var(--top) + 59px); font-size: 12px }
+}

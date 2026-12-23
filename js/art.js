@@ -65,6 +65,12 @@ const Art = (() => {
     }
   });
   const masks = {
+    bag:['....######....','...#h####o#...','..##hffffo##..','.#ffyfffyooo#.','.#yfyyffyoao#.','##yhhhhhhhoo##','#oyhooooaaooa#','#oyyffffffooa#','#oy########oa#','#oy#yyhhyy#oa#','#oy#ooaaao#oa#','#oo#yyyyyy#oa#','.##aaaaaaaa##.','...########...'],
+    sliders:['..ww......ww..','..ww..ww..ww..','..ww..ww..ww..','mmmmmmww..ww..','mmmmmmww..ww..','..ww..wwwwwwww','..ww..wwwwwwww','..ww..ww..ww..','..wwmmmmm.ww..','..wwmmmmm.ww..','..ww..ww..ww..','..ww..ww..ww..'],
+    feather:['........####..','......##cww#..','.....#ccwmn#..','....#ccwmnn#..','...#mcwmnn#...','..#mcwmn##....','..#mwmnnn#....','.#mwmnn##.....','.#wmn##.......','.#wmn#........','.#mn#.........','#mn#..........','###...........'],
+    crystal:['......##......','.....#wp#.....','....#wppv#....','...#wppvvu#...','..#wppvvvuu#..','.#wpwvvvuuu#..','.#pppvvvuuu#..','..#ppvvuuub#..','...#pvvuuub#..','....#vvuub#...','.....#vub#....','......###.....'],
+    haste:['....######....','....#yffo#....','....######....','....#cwwg#....','...#cwcccl#...','..#cwnnmmml#..','.#cwmcccmnnl#.','.#cmmccmmnnl#.','.#cmmccccnnl#.','.#lmmmmcnnnl#.','.#llmmcnnnng#.','..#llmcnngg#..','...#gggggg#...','....######....'],
+    power:['....######....','....#yffo#....','....######....','....#pwws#....','...#pwwwwp#...','..#pwrrrrrp#..','.#pwrryrrysp#.','.#prrrryyrsp#.','.#prrrryyrsp#.','.#prrryrrysp#.','.#prrrrrrrss#.','..#prrrrsss#..','...#ssssss#...','....######....'],
     keeper:[
       '........#######........',
       '......##vvwwwvv##......',
@@ -99,6 +105,23 @@ const Art = (() => {
   };
   for (const [key, rows] of Object.entries(masks)) sprites[key] = bitmap(rows);
   sprites.empty = bitmap(masks.heart, {p:'#705699',r:'#493973',s:'#332858',w:'#705699'});
+  // Каждая строка атласа содержит восемь кадров в ячейках 40 × 24.
+  const sheet = new Image();
+  sheet.src='assets/flight.png';
+  const sequences={
+    cat0:[0,34,18], cat1:[1,34,18], cat2:[2,34,18], cat3:[3,34,18],
+    star:[4,14,14], meteor:[5,16,16], keeper:[6,24,16], explosion:[7,24,24]
+  };
+  function frame(ctx,name,x,y,width,step) {
+    if (!sheet.naturalWidth) {
+      const fallback=name.startsWith('cat')?name+'0':name==='explosion'?'spark':name;
+      return draw(ctx,fallback,x,y,width);
+    }
+    const [row,w,h]=sequences[name];
+    const height=Math.round(width*h/w);
+    const sx=40*(Math.floor(step)%8)+(40-w)/2, sy=24*row+(24-h)/2;
+    ctx.drawImage(sheet,sx,sy,w,h,Math.round(x-width/2),Math.round(y-height/2),Math.round(width),height);
+  }
   function draw(ctx, name, x, y, width) {
     const sprite = sprites[name];
     const height = Math.round(width * sprite.height / sprite.width);
@@ -149,5 +172,5 @@ const Art = (() => {
     ctx.fillStyle = '#fffef2';
     for (const [x,y] of points) if (y === 5 || y === 1) ctx.fillRect(x,y,2,1);
   }
-  return { draw, stamp, decorate, title };
+  return { draw, frame, stamp, decorate, title };
 })();
